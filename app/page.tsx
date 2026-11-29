@@ -8,7 +8,7 @@ import {
   FourQuestionsBand,
   QuoteStepsSection,
 } from '../components/home-sections';
-import { business } from '../content/business';
+import { business, headline, serviceArea, showDeliveryZones } from '../content/business';
 import { menus } from '../content/menus';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
@@ -24,16 +24,9 @@ export default function HomePage() {
     <>
       {/* 1. Cover Hero */}
       <CoverHero>
-        <CoverHero.Issue>{business.issueLine}</CoverHero.Issue>
-        <CoverHero.Heading>
-          Feed the room,
-          <br />
-          beautifully.
-        </CoverHero.Heading>
-        <CoverHero.Subline>
-          Six menus for receptions, board lunches and long tables across London. Compare them by
-          guest count, dietary needs and delivery zone, then ask us for a written quote.
-        </CoverHero.Subline>
+        {business.issueLine && <CoverHero.Issue>{business.issueLine}</CoverHero.Issue>}
+        <CoverHero.Heading>{headline}</CoverHero.Heading>
+        <CoverHero.Subline>{business.introduction}</CoverHero.Subline>
         <CoverHero.Actions
           primaryHref="/menus/"
           primaryLabel="Compare the menus"
@@ -84,11 +77,12 @@ export default function HomePage() {
           number="04"
           title="Where"
           href="/delivery/"
-          linkLabel="Look up your postcode"
+          linkLabel={showDeliveryZones ? 'Look up your postcode' : 'Plan your delivery'}
           stagger
         >
-          Four concentric delivery zones radiate from our Bermondsey arch across Central, Inner and
-          Outer London and the Home Counties.
+          {serviceArea
+            ? <>We cater across {serviceArea}. Tell us where you’re hosting your event.</>
+            : 'Tell us where you’re hosting your event so we can plan delivery and service.'}
         </FourQuestionsBand.Item>
       </FourQuestionsBand>
 
@@ -102,16 +96,17 @@ export default function HomePage() {
       {/* 5. Where we deliver */}
       <DeliveryPreviewSection
         eyebrow="Delivery & Service Areas"
-        heading="Four rings from Bermondsey"
-        intro="We cook in railway arches near Tower Bridge and dispatch chilled or finished hot across London and the Home Counties."
-        linkLabel="Check your postcode and delivery table"
+        heading={serviceArea ? <>Catering across {serviceArea}</> : 'Delivery for your event'}
+        intro="Tell us your venue and the service you have in mind so we can include delivery in your quote."
+        linkLabel={showDeliveryZones ? 'Check your postcode and delivery table' : 'See delivery and venue details'}
       />
 
       {/* 6. How a quote works */}
       <QuoteStepsSection eyebrow="How a Quote Works" heading="Three clear steps to the table">
         <QuoteStepsSection.Step number="01" title="Compare menus and zones">
-          Use the menu finder and postcode look-up to check indicative per-head prices, guest
-          minimums, lead times and dietary coverage before you write.
+          Use the menu finder to check indicative per-head prices, guest minimums, lead times and
+          dietary coverage before you write.
+          {showDeliveryZones && ' Check your venue postcode for delivery details.'}
         </QuoteStepsSection.Step>
         <QuoteStepsSection.Step number="02" title="Send your event brief">
           Tell us the date, venue postcode, guest numbers, dietary counts and preferred format. We
@@ -126,16 +121,14 @@ export default function HomePage() {
       {/* 7. From the editor */}
       <EditorLetterSection
         eyebrow="From the Editor"
-        heading="A note from our Bermondsey arch"
+        heading="A note from the kitchen"
         signatureName={business.founder}
-        signatureRole="Founder & Head Chef"
+        signatureRole={business.founder ? 'Founder & Head Chef' : 'The Kitchen Team'}
         ctaLabel="Request a quote"
       >
         <p className="drop-cap">
-          Good event food should never feel like it travelled in a van. We started Saffron &amp;
-          Linen under a railway arch in Bermondsey with a simple rule: cook the morning of the
-          event, season boldly, and write menus that organisers can read in five minutes without
-          chasing a spreadsheet.
+          Good event food should travel well. At {business.name}, we cook the morning of the
+          event, season boldly, and write menus that organisers can read in five minutes.
         </p>
         <p>
           Whether you are feeding twelve partners over a Tuesday board table or two hundred guests

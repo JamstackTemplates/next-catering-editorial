@@ -23,8 +23,7 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -67,7 +66,8 @@ separately from deployments or message delivery. Update README when owner-facing
 
 ## File ownership
 
-- `content/business.ts` — shared business details, issue line, office hours, allergen statement and enquiry copy
+- `site.config.json` — setup defaults for business name, search description and time zone
+- `content/business.ts` — setup literals for the cover headline and introduction, issue line, email, phone, service area, general kitchen location and office hours, plus allergen and enquiry copy
 - `content/dietary.ts` — five dietary roundel marks and validation
 - `content/zones.ts` — four delivery zones, districts, fees and validation
 - `content/menus.ts` — seven catering menus, dishes, pricing helpers and validation
@@ -79,7 +79,7 @@ separately from deployments or message delivery. Update README when owner-facing
 
 ## Template publishing assets
 
-The entire jamstacks/ folder is source-gallery-only and removable. Customer code, normal tests, builds
+Refresh reviewed hashes after editing setup literals or rules. The entire jamstacks/ folder is source-gallery-only and removable. Customer code, normal tests, builds
 and Pages never import/read it. Keep site.config.json, the form and workflow outside it. Generate real
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral

@@ -1,0 +1,30 @@
+{
+  "domain": "erable-olive.example",
+  "values": {
+    "name": "Érable & Olive Catering",
+    "description": "From breakfast trays to plated dinners, our Montréal kitchen helps hosts choose seasonal food and thoughtful service for their events.",
+    "headline": "Pull up a chair. Stay awhile.",
+    "introduction": "Planning a studio opening or a family celebration? Browse our seasonal spreads and share the details for a tailored estimate.",
+    "issueLine": "Volume 08 · Summer tables",
+    "email": "events@erable-olive.example",
+    "phone": "+1 514 555 0147",
+    "serviceArea": "Montréal & the South Shore",
+    "address": {
+      "neighbourhood": "Mile End",
+      "addressLocality": "Montréal",
+      "addressRegion": "Québec",
+      "postalCode": "H2T",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "10:00–16:00",
+      "tuesday": "10:00–16:00",
+      "wednesday": "11:00–18:00",
+      "thursday": "11:00–18:00",
+      "friday": "12:00–19:00",
+      "saturday": "08:30–12:30",
+      "sunday": ""
+    },
+    "timeZone": "America/Toronto"
+  }
+}

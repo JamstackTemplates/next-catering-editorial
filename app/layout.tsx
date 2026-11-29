@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: `${business.name} — The Menu Issue`,
     description: site.description || business.introduction,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${business.name} — The Menu Issue` }],
+    images: [{ url: '/hero-table-light.jpg', width: 1200, height: 896, alt: 'The Long-Table Feast' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${business.name} — The Menu Issue`,
     description: site.description || business.introduction,
-    images: ['/og.png'],
+    images: ['/hero-table-light.jpg'],
   },
 };
 

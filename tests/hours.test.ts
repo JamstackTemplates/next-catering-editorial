@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, summarizeOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => (day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' }));
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -28,9 +27,9 @@ test('missing/invalid zones stay neutral and DST changes preserve local service 
   assert.equal(at('2026-11-01T14:00:00Z'), 'Open now · until 17:00');
 });
 
-test('Saffron & Linen office hours in Europe/London handle Friday close, Saturday and BST switches', () => {
-  assert.doesNotThrow(() => validateHours(business.officeHours));
-  const officeAt = (iso: string) => openingLabel(business.officeHours, 'Europe/London', new Date(iso));
+test('a parsed UK schedule handles Friday close, Saturday and BST switches', () => {
+  const schedule = parseOpeningHours('Mo-Fr 09:00–17:30');
+  const officeAt = (iso: string) => openingLabel(schedule, 'Europe/London', new Date(iso));
 
   // Friday 2026-11-20 (GMT = UTC+0): 17:29 open, 17:30 closed until Monday 09:00
   assert.equal(officeAt('2026-11-20T17:29:00Z'), 'Open now · until 17:30');
@@ -59,4 +58,14 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   }
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))), /Tuesday/);
+});
+
+test('office-hours summaries group adjacent days and allow blank schedules', () => {
+  assert.equal(summarizeOpeningHours(parseOpeningHours('Mo-Fr 09:00–17:30')), 'Mon–Fri 09:00–17:30');
+  assert.equal(
+    summarizeOpeningHours(parseOpeningHours('Mo 10:00–16:00; We 10:00–16:00; Th 10:00–16:00; Sa 08:30–12:30')),
+    'Mon 10:00–16:00 · Wed–Thu 10:00–16:00 · Sat 08:30–12:30',
+  );
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(summarizeOpeningHours([]), '');
 });

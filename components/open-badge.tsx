@@ -6,12 +6,11 @@ import { site } from '../lib/site';
 
 /**
  * Live office-hours status badge.
- * Static/no-JS output stays neutral ("Office hours: Mon–Fri 09:00–17:30");
- * in the browser it computes status in Europe/London and refreshes every minute.
+ * The browser computes status in the business time zone and refreshes every minute.
  */
 export function OpenBadge({
   hours,
-  staticLabel = 'Office hours: Mon–Fri 09:00–17:30',
+  staticLabel = 'See opening hours',
 }: {
   hours: readonly OpeningHours[];
   staticLabel?: string;

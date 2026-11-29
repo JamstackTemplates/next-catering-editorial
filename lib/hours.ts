@@ -9,6 +9,47 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
+/** A static summary groups adjacent days with the same hours. */
+export function summarizeOpeningHours(hours: readonly OpeningHours[]): string {
+  const groups: { first: Day; last: Day; time: string }[] = [];
+  let previous: OpeningHours | undefined;
+  for (const entry of hours) {
+    if (entry.opens && entry.closes) {
+      const time = entry.opens + '–' + entry.closes;
+      if (previous?.opens === entry.opens && previous.closes === entry.closes) {
+        groups[groups.length - 1].last = entry.day;
+      } else {
+        groups.push({ first: entry.day, last: entry.day, time });
+      }
+    }
+    previous = entry;
+  }
+  return groups.map(({ first, last, time }) => {
+    const days = first === last ? first.slice(0, 3) : first.slice(0, 3) + '–' + last.slice(0, 3);
+    return days + ' ' + time;
+  }).join(' · ');
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 export function validateHours(hours: readonly OpeningHours[]): void {

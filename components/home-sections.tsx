@@ -13,6 +13,7 @@ import {
 } from './dividers';
 import { DietaryRoundel } from './icons';
 import { SiteLink } from './site-link';
+import { business, addressLocality, showDeliveryZones } from '../content/business';
 import { dietaryMarks } from '../content/dietary';
 import { formatPricePerHead, type CateringMenu } from '../content/menus';
 import { deliveryZones, formatFee } from '../content/zones';
@@ -47,7 +48,7 @@ function CoverHeroRoot({ children }: ChildrenProps) {
               <div className="relative overflow-hidden bg-paper">
                 <img
                   src={asset('/hero-table-light.jpg')}
-                  alt="Overhead photograph of Saffron & Linen's Long-Table Feast on cream linen with a French blue ticking-stripe runner: saffron jewelled rice with barberries and charred lemon, blistered sourdough flatbreads with whipped labneh, roast squash with Puy lentils, honeyed figs with feta, and charred hispi cabbage."
+                  alt="Overhead photograph of the Long-Table Feast on cream linen with a French blue ticking-stripe runner: saffron jewelled rice with barberries and charred lemon, blistered sourdough flatbreads with whipped labneh, roast squash with Puy lentils, honeyed figs with feta, and charred hispi cabbage."
                   width={1200}
                   height={896}
                   fetchPriority="high"
@@ -55,7 +56,7 @@ function CoverHeroRoot({ children }: ChildrenProps) {
                 />
                 <img
                   src={asset('/hero-table-dark.jpg')}
-                  alt="Candlelit overhead photograph of Saffron & Linen's Long-Table Feast on dark espresso linen with a slate ticking-stripe runner: saffron jewelled rice with barberries and charred lemon, blistered sourdough flatbreads with whipped labneh, roast squash with Puy lentils, honeyed figs with feta, and charred hispi cabbage."
+                  alt="Candlelit overhead photograph of the Long-Table Feast on dark espresso linen with a slate ticking-stripe runner: saffron jewelled rice with barberries and charred lemon, blistered sourdough flatbreads with whipped labneh, roast squash with Puy lentils, honeyed figs with feta, and charred hispi cabbage."
                   width={1200}
                   height={896}
                   fetchPriority="high"
@@ -65,7 +66,7 @@ function CoverHeroRoot({ children }: ChildrenProps) {
               <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-rule/80 px-1 pt-2">
                 <span className="folio text-ink">Plate I · The Long-Table Feast</span>
                 <span className="font-editorial text-xs italic text-muted">
-                  Saffron jewelled rice, warm flatbreads &amp; seasonal platters · Bermondsey SE1
+                  Saffron jewelled rice, warm flatbreads &amp; seasonal platters
                 </span>
               </figcaption>
             </figure>
@@ -85,10 +86,12 @@ function CoverIssue({ children }: ChildrenProps) {
   );
 }
 
-function CoverHeading({ children }: ChildrenProps) {
+function CoverHeading({ children }: { children: string }) {
+  const breakAfter = children.match(/^[^,!.?]+[,!.?](?=\s)/)?.[0].length;
+
   return (
-    <h1 className="font-editorial text-[clamp(3.1rem,8.5vw,5.4rem)] italic leading-[0.95] text-ink">
-      {children}
+    <h1 className="font-editorial text-[clamp(3.1rem,8.5vw,5.4rem)] italic leading-[0.95] text-balance text-ink wrap-anywhere">
+      {breakAfter ? <>{children.slice(0, breakAfter)}<br />{' '}{children.slice(breakAfter).trimStart()}</> : children}
     </h1>
   );
 }
@@ -125,7 +128,7 @@ function CoverActions({
           {secondaryLabel}
         </SiteLink>
       </div>
-      <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-rule/80 pt-4">
+      <dl className="mt-8 flex max-w-md flex-wrap gap-4 border-t border-rule/80 pt-4">
         <div>
           <dt className="folio text-[0.65rem]">Menus</dt>
           <dd className="mt-0.5 font-editorial text-xl italic text-ink">6 seasonal</dd>
@@ -134,10 +137,12 @@ function CoverActions({
           <dt className="folio text-[0.65rem]">Guests</dt>
           <dd className="mt-0.5 font-editorial text-xl italic tabular-nums text-ink">10 – 300</dd>
         </div>
-        <div className="border-l border-rule/70 pl-4">
-          <dt className="folio text-[0.65rem]">Kitchen</dt>
-          <dd className="mt-0.5 font-editorial text-xl italic text-ink">SE1 Arch</dd>
-        </div>
+        {addressLocality && (
+          <div className="border-l border-rule/70 pl-4">
+            <dt className="folio text-[0.65rem]">Kitchen</dt>
+            <dd className="mt-0.5 font-editorial text-xl italic text-ink break-words">{addressLocality}</dd>
+          </div>
+        )}
       </dl>
     </div>
   );
@@ -351,10 +356,10 @@ export function DeliveryPreviewSection({
 }) {
   return (
     <section aria-labelledby="delivery-preview-heading" className="wrap py-14 sm:py-18">
-      <FolioRule left={eyebrow} right="Bermondsey SE1 Outwards" className="mb-10" />
+      <FolioRule left={eyebrow} right={business.issueLine || 'The Menu Issue'} className="mb-10" />
       <div className="grid items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <ZoneRingMapArt size="compact" />
+          {showDeliveryZones ? <ZoneRingMapArt size="compact" /> : <FoldedNapkinArt className="mx-auto w-full max-w-72" />}
         </div>
         <div className="lg:col-span-6">
           <h2 id="delivery-preview-heading" className="font-editorial text-3xl italic text-ink sm:text-4xl">
@@ -362,22 +367,24 @@ export function DeliveryPreviewSection({
           </h2>
           <p className="mt-3 text-muted">{intro}</p>
 
-          <ul className="mt-7 divide-y divide-rule border-y border-rule-strong">
-            {deliveryZones.map(zone => (
-              <li key={zone.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3.5">
-                <div>
-                  <span className="font-editorial text-xl italic text-ink">{zone.name}</span>
-                  <p className="text-xs text-muted">
-                    Min {zone.minGuests} guests ·{' '}
-                    {zone.staffedOnly ? 'Staffed events only' : 'Drop-off or staffed'}
-                  </p>
-                </div>
-                <span className="font-semibold tabular-nums text-ink">
-                  {formatFee(zone.deliveryFeePence)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          {showDeliveryZones && (
+            <ul className="mt-7 divide-y divide-rule border-y border-rule-strong">
+              {deliveryZones.map(zone => (
+                <li key={zone.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3.5">
+                  <div>
+                    <span className="font-editorial text-xl italic text-ink">{zone.name}</span>
+                    <p className="text-xs text-muted">
+                      Min {zone.minGuests} guests ·{' '}
+                      {zone.staffedOnly ? 'Staffed events only' : 'Drop-off or staffed'}
+                    </p>
+                  </div>
+                  <span className="font-semibold tabular-nums text-ink">
+                    {formatFee(zone.deliveryFeePence)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           <div className="mt-6">
             <SiteLink href="/delivery/" className="text-link text-sm font-semibold tracking-[0.06em] uppercase">
@@ -491,7 +498,7 @@ export function EditorLetterSection({
 
             <div className="mt-8 flex flex-wrap items-end justify-between gap-6 border-t border-rule-strong pt-6">
               <div>
-                <p className="font-editorial text-3xl italic text-ink">{signatureName}</p>
+                {signatureName && <p className="font-editorial text-3xl italic text-ink">{signatureName}</p>}
                 <p className="kicker mt-1">{signatureRole}</p>
               </div>
               <SiteLink href="/contact/" className="button">

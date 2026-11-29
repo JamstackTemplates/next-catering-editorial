@@ -6,6 +6,7 @@ import { DarkModeToggle } from 'jamstacks';
 import { business } from '../content/business';
 import { route } from '../lib/paths';
 import { SaffronRibbon } from './artwork';
+import { BusinessWordmark } from './business-wordmark';
 import { SiteLink } from './site-link';
 
 const NAV_ITEMS = [
@@ -22,26 +23,26 @@ export function SiteHeader() {
   return (
     <header className="relative z-40 border-b border-rule-strong bg-paper/95 backdrop-blur-xs">
       {/* Slim editorial issue strip on desktop */}
-      <div className="hidden border-b border-rule/70 bg-paper-deep/45 py-1.5 md:block">
-        <div className="wrap flex items-center justify-between text-[0.7rem] font-semibold tracking-[0.16em] uppercase text-muted">
-          <span>{business.issueLine}</span>
-          <span>{business.kitchenLocation}</span>
+      {(business.issueLine || business.kitchenLocation) && (
+        <div className="hidden border-b border-rule/70 bg-paper-deep/45 py-1.5 md:block">
+          <div className="wrap flex items-center justify-between gap-4 text-[0.7rem] font-semibold tracking-[0.16em] uppercase text-muted">
+            {business.issueLine && <span>{business.issueLine}</span>}
+            {business.kitchenLocation && <span>{business.kitchenLocation}</span>}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="wrap relative flex min-h-18 items-center justify-between gap-4 py-2.5">
         {/* Masthead wordmark */}
         <SiteLink
           href="/"
-          className="group relative flex items-baseline gap-1 font-editorial text-[1.65rem] italic leading-none text-ink no-underline hover:no-underline sm:text-[1.95rem]"
+          className="min-w-0 font-editorial text-[1.65rem] italic leading-none text-ink no-underline wrap-anywhere hover:no-underline sm:text-[1.95rem]"
         >
-          <span>{business.wordmark.leading}</span>
-          <span className="font-normal text-saffron not-italic">{business.wordmark.ampersand}</span>
-          <span>{business.wordmark.trailing}</span>
+          <BusinessWordmark name={business.name} />
         </SiteLink>
 
         {/* Desktop navigation */}
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden shrink-0 items-center gap-7 md:flex">
           {NAV_ITEMS.map(item => {
             const active = current === item.href;
             return (
@@ -83,7 +84,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2.5 md:hidden">
+        <div className="flex shrink-0 items-center gap-2.5 md:hidden">
           <DarkModeToggle />
           <button
             type="button"
@@ -104,7 +105,7 @@ export function SiteHeader() {
           aria-label="Mobile"
           className="border-t border-rule bg-paper-deep px-4 py-5 md:hidden"
         >
-          <p className="folio mb-4">{business.issueLine}</p>
+          {business.issueLine && <p className="folio mb-4">{business.issueLine}</p>}
           <ul className="flex flex-col divide-y divide-rule/70">
             {NAV_ITEMS.map(item => {
               const active = current === item.href;

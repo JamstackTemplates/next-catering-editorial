@@ -5,6 +5,7 @@ import { EmailIcon, PhoneIcon } from '../../components/icons';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { OpenBadge } from '../../components/open-badge';
 import { PageHead } from '../../components/page-head';
+import { TimeZoneNote } from '../../components/time-zone-note';
 import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
@@ -27,8 +28,9 @@ export default function ContactPage() {
       >
         <p className="drop-cap">{business.enquiries.introduction}</p>
         <p className="mt-3 md:mt-0">
-          Use the enquiry form or email us directly — both reach the same office desk in
-          Bermondsey.
+          {hosted
+            ? 'Use the enquiry form or email us directly. Both reach the same team.'
+            : 'Email us directly with the details of your event.'}
         </p>
       </PageHead>
 
@@ -71,7 +73,7 @@ export default function ContactPage() {
         <aside aria-label="Contact details and enquiry checklist" className="lg:col-span-5">
           <div className="editorial-frame surface-laid-paper relative p-6 sm:p-8">
             <div className="border-b border-rule pb-5">
-              <p className="kicker">Direct Desk · Bermondsey</p>
+              <p className="kicker">Direct Desk</p>
               <div className="mt-4 space-y-3">
                 <p>
                   <a
@@ -98,16 +100,18 @@ export default function ContactPage() {
                 ) : null}
               </div>
 
-              <div className="mt-5 space-y-2 border-t border-rule/70 pt-4">
-                <p className="text-xs text-muted">{business.kitchenLocation}</p>
-                <p className="text-xs text-muted">{business.officeHoursSummary}</p>
-                <div className="pt-1">
-                  <OpenBadge
-                    hours={business.officeHours}
-                    staticLabel={business.officeHoursSummary}
-                  />
+              {(business.kitchenLocation || business.officeHours.length > 0) && (
+                <div className="mt-5 space-y-2 border-t border-rule/70 pt-4">
+                  {business.kitchenLocation && <p className="text-xs text-muted">{business.kitchenLocation}</p>}
+                  {business.officeHours.length > 0 && (
+                    <>
+                      <p className="text-xs text-muted">Office hours: {business.officeHoursSummary}</p>
+                      <OpenBadge hours={business.officeHours} />
+                      <TimeZoneNote />
+                    </>
+                  )}
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="mt-6">

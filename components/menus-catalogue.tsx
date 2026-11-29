@@ -30,7 +30,10 @@ import {
 } from './icons';
 import { SiteLink } from './site-link';
 
-export function MenusCatalogue({ allMenus }: { allMenus: readonly CateringMenu[] }) {
+export function MenusCatalogue({ allMenus, showDeliveryZones }: {
+  allMenus: readonly CateringMenu[];
+  showDeliveryZones: boolean;
+}) {
   const [hydrated, setHydrated] = useState(false);
   const [criteria, setCriteria] = useState<MenuFilterCriteria>(defaultCriteria);
 
@@ -39,6 +42,7 @@ export function MenusCatalogue({ allMenus }: { allMenus: readonly CateringMenu[]
     setHydrated(true);
     const params = new URLSearchParams(window.location.search);
     const parsed = criteriaFromSearchParams(params);
+    if (!showDeliveryZones) parsed.zone = '';
     if (
       parsed.guests !== null ||
       parsed.dietary.length > 0 ||
@@ -47,7 +51,7 @@ export function MenusCatalogue({ allMenus }: { allMenus: readonly CateringMenu[]
     ) {
       setCriteria(parsed);
     }
-  }, []);
+  }, [showDeliveryZones]);
 
   // Mirror state to URL query string whenever criteria changes after hydration.
   useEffect(() => {
@@ -145,26 +149,28 @@ export function MenusCatalogue({ allMenus }: { allMenus: readonly CateringMenu[]
               </div>
 
               {/* Delivery zone */}
-              <div className="md:col-span-4">
-                <label htmlFor="finder-zone" className="kicker block text-ink">
-                  Delivery zone
-                </label>
-                <select
-                  id="finder-zone"
-                  value={criteria.zone}
-                  onChange={e =>
-                    setCriteria(prev => ({ ...prev, zone: e.target.value as ZoneId | '' }))
-                  }
-                  className="ruled-input mt-2"
-                >
-                  <option value="">Any delivery zone</option>
-                  {deliveryZones.map(zone => (
-                    <option key={zone.id} value={zone.id}>
-                      {zone.name} (min {zone.minGuests})
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {showDeliveryZones && (
+                <div className="md:col-span-4">
+                  <label htmlFor="finder-zone" className="kicker block text-ink">
+                    Delivery zone
+                  </label>
+                  <select
+                    id="finder-zone"
+                    value={criteria.zone}
+                    onChange={e =>
+                      setCriteria(prev => ({ ...prev, zone: e.target.value as ZoneId | '' }))
+                    }
+                    className="ruled-input mt-2"
+                  >
+                    <option value="">Any delivery zone</option>
+                    {deliveryZones.map(zone => (
+                      <option key={zone.id} value={zone.id}>
+                        {zone.name} (min {zone.minGuests})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               {/* Service style */}
               <fieldset className="md:col-span-5">
@@ -400,22 +406,24 @@ export function MenusCatalogue({ allMenus }: { allMenus: readonly CateringMenu[]
                   );
                 })}
               </tr>
-              <tr>
-                <th scope="row" className="kicker py-3.5 pr-4 align-top text-muted">
-                  Zones served
-                </th>
-                {result.ordered.map(menu => {
-                  const dimmed = (hasActiveFilters && !result.matchingIds.has(menu.id)) || !menu.available;
-                  return (
-                    <td
-                      key={menu.id}
-                      className={`border-l border-rule/70 px-4 py-3.5 align-top text-xs text-muted ${dimmed ? 'opacity-45' : ''}`}
-                    >
-                      {menu.zones.map(z => zoneById.get(z)?.shortName ?? z).join(', ')}
-                    </td>
-                  );
-                })}
-              </tr>
+              {showDeliveryZones && (
+                <tr>
+                  <th scope="row" className="kicker py-3.5 pr-4 align-top text-muted">
+                    Zones served
+                  </th>
+                  {result.ordered.map(menu => {
+                    const dimmed = (hasActiveFilters && !result.matchingIds.has(menu.id)) || !menu.available;
+                    return (
+                      <td
+                        key={menu.id}
+                        className={`border-l border-rule/70 px-4 py-3.5 align-top text-xs text-muted ${dimmed ? 'opacity-45' : ''}`}
+                      >
+                        {menu.zones.map(z => zoneById.get(z)?.shortName ?? z).join(', ')}
+                      </td>
+                    );
+                  })}
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -556,12 +564,14 @@ export function MenusCatalogue({ allMenus }: { allMenus: readonly CateringMenu[]
                               </dd>
                             </div>
                           </div>
-                          <div>
-                            <dt className="kicker text-[0.68rem]">Zones served</dt>
-                            <dd className="mt-1 text-ink">
-                              {menu.zones.map(z => zoneById.get(z)?.name ?? z).join(' · ')}
-                            </dd>
-                          </div>
+                          {showDeliveryZones && (
+                            <div>
+                              <dt className="kicker text-[0.68rem]">Zones served</dt>
+                              <dd className="mt-1 text-ink">
+                                {menu.zones.map(z => zoneById.get(z)?.name ?? z).join(' · ')}
+                              </dd>
+                            </div>
+                          )}
                         </dl>
 
                         {menu.available ? (

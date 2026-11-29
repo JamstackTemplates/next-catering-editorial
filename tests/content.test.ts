@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { addressCountry, addressLocality, addressRegion, business, headline, postalCode, serviceArea } from '../content/business.ts';
+import config from '../site.config.json' with { type: 'json' };
 import { dietaryMarks, validateDietary } from '../content/dietary.ts';
 import { menuDietaryCoverage, menus, validateMenus } from '../content/menus.ts';
 import { deliveryZones, validateZones } from '../content/zones.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'issueLine', 'kitchenLocation', 'allergenStatement'] as const) {
+  for (const key of ['name', 'introduction', 'email', 'allergenStatement'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
+  assert.ok(headline.trim(), 'headline: required');
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
@@ -92,15 +94,23 @@ test('vegan dishes also count toward vegetarian coverage on a menu', () => {
   assert.ok(coverage.includes('vegetarian'));
 });
 
-test('structured data emits FoodEstablishment with London SE1 only and derived menus', () => {
+test('structured data derives its identity, optional location and hours, and menus from content', () => {
   const data = businessStructuredData();
   assert.equal(data['@type'], 'FoodEstablishment');
   assert.deepEqual(data.servesCuisine, ['Modern British', 'Middle Eastern', 'Mediterranean']);
   assert.equal(data.priceRange, '££–£££');
-  assert.equal(data.address.addressLocality, 'London');
-  assert.equal(data.address.postalCode, 'SE1');
-  assert.equal('streetAddress' in data.address, false);
-  assert.equal(data.areaServed.length, deliveryZones.length);
+  assert.equal(data.name, config.name);
+  assert.equal(data.description, config.description);
+  assert.equal(data.email, business.email);
+  assert.equal(data.telephone, business.phone || undefined);
+  assert.equal(data.address?.addressLocality, addressLocality || undefined);
+  assert.equal(data.address?.addressRegion, addressRegion || undefined);
+  assert.equal(data.address?.postalCode, postalCode || undefined);
+  assert.equal(data.address?.addressCountry, addressCountry || undefined);
+  if (data.address) assert.equal('streetAddress' in data.address, false);
+  assert.equal(data.areaServed, serviceArea || undefined);
+  const openDays = business.officeHours.filter(day => day.opens);
+  assert.equal(data.openingHoursSpecification?.length, openDays.length || undefined);
   assert.equal(data.hasMenu.hasMenuSection.length, menus.filter(m => m.available).length);
 });
 

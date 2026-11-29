@@ -4,14 +4,13 @@ import { EditorialCornerMarks, FolioRule } from '../../components/dividers';
 import { MenusCatalogue } from '../../components/menus-catalogue';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
-import { business } from '../../content/business';
+import { business, showDeliveryZones } from '../../content/business';
 import { menus } from '../../content/menus';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Menus',
-  description:
-    'Compare our six London catering menus by guest count, dietary marks, delivery zone and service style, priced per head.',
+  description: 'Compare our catering menus by guest count, dietary marks and service style, priced per head.',
   alternates: { canonical: absoluteUrl('/menus/') },
 };
 
@@ -26,16 +25,16 @@ export default function MenusPage() {
       >
         <p className="drop-cap">
           Six ways to feed a room, priced per head. Filter by guest numbers, dietary needs,
-          delivery zone and service style, or read each spread in full below.
+          {showDeliveryZones && ' delivery zone,'} and service style, or read each spread in full below.
         </p>
         <p className="mt-3 md:mt-0">
-          Every menu is cooked to order in our Bermondsey kitchen. Indicative prices exclude
+          Every menu is cooked to order in our kitchen. Indicative prices exclude
           delivery fees and any optional linen, crockery or waiting staff, which we itemise clearly
           in your written quote.
         </p>
       </PageHead>
 
-      <MenusCatalogue allMenus={menus} />
+      <MenusCatalogue allMenus={menus} showDeliveryZones={showDeliveryZones} />
 
       {/* Allergen footnote & closing CTA */}
       <section aria-labelledby="menus-allergen-heading" className="wrap mt-16">

@@ -1,11 +1,10 @@
-import { business } from '../content/business.ts';
+import { addressCountry, addressLocality, addressRegion, business, postalCode, serviceArea } from '../content/business.ts';
+import config from '../site.config.json' with { type: 'json' };
 import { menus } from '../content/menus.ts';
-import { deliveryZones } from '../content/zones.ts';
 import { absoluteUrl } from './paths.ts';
 
 /**
- * FoodEstablishment JSON-LD derived from business, menus and delivery zones.
- * Locality London and postalCode SE1 only — never a street number.
+ * FoodEstablishment JSON-LD with the production kitchen's general location.
  */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
@@ -15,22 +14,32 @@ export function businessStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'FoodEstablishment',
     name: business.name,
-    description: business.introduction,
+    description: config.description,
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
     servesCuisine: [...business.cuisines],
     priceRange: business.priceRange,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'London',
-      postalCode: 'SE1',
-      addressCountry: 'GB',
-    },
-    areaServed: deliveryZones.map(zone => ({
-      '@type': 'AdministrativeArea',
-      name: zone.name,
-    })),
+    ...(addressLocality || addressRegion || postalCode || addressCountry ? {
+      address: {
+        '@type': 'PostalAddress',
+        ...(addressLocality ? { addressLocality } : {}),
+        ...(addressRegion ? { addressRegion } : {}),
+        ...(postalCode ? { postalCode } : {}),
+        ...(addressCountry ? { addressCountry } : {}),
+      },
+    } : {}),
+    ...(serviceArea ? { areaServed: serviceArea } : {}),
+    ...(business.officeHours.length > 0 ? {
+      openingHoursSpecification: business.officeHours
+        .filter(entry => entry.opens && entry.closes)
+        .map(({ day, opens, closes }) => ({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: 'https://schema.org/' + day,
+          opens,
+          closes,
+        })),
+    } : {}),
     hasMenu: {
       '@type': 'Menu',
       name: `${business.name} Menus`,

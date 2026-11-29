@@ -4,13 +4,14 @@ import { FolioRule, RunningStitchDivider } from '../../components/dividers';
 import { PageHead } from '../../components/page-head';
 import { PostcodeChecker } from '../../components/postcode-checker';
 import { SiteLink } from '../../components/site-link';
+import { serviceArea, showDeliveryZones } from '../../content/business';
 import { deliveryZones, formatFee } from '../../content/zones';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Delivery & Service Areas',
   description:
-    'Check your London or Home Counties postcode zone, delivery fees, guest minimums, service windows and venue access checklist.',
+    'Plan catering delivery, review service windows and share venue details for your quote.',
   alternates: { canonical: absoluteUrl('/delivery/') },
 };
 
@@ -46,16 +47,105 @@ export default function DeliveryPage() {
         folio="Pages 19–24"
       >
         <p className="drop-cap">
-          We cook in railway arches in Bermondsey, London SE1, and deliver across four concentric
-          zones covering Central, Inner and Outer London and the Home Counties.
+          {serviceArea
+            ? <>We cater across {serviceArea}.</>
+            : 'Tell us where you’re hosting your event so we can confirm delivery and service.'}
         </p>
         <p className="mt-3 md:mt-0">
-          Look up your venue postcode below or read the full zone table for fees, guest minimums
-          and extra notice periods. Collection from our production kitchen is by arrangement only.
+          {showDeliveryZones
+            ? 'Look up your venue postcode below for fees, guest minimums and extra notice periods.'
+            : 'Share your venue and guest count so we can include delivery in your written quote.'}{' '}
+          Collection from our production kitchen is by arrangement only.
         </p>
       </PageHead>
 
-      {/* Newspaper-style postcode look-up box (client enhancement) */}
+      {showDeliveryZones && <DeliveryZoneDetails />}
+
+      {/* Service windows timetable strip */}
+      <section aria-labelledby="service-windows-heading" className="surface-french-linen py-14">
+        <div className="wrap">
+          <p className="kicker text-band-muted">Timetable Strip</p>
+          <h2 id="service-windows-heading" className="mt-1 font-editorial text-3xl italic text-band-ink sm:text-4xl">
+            Service windows
+          </h2>
+          <div className="mt-8 grid gap-6 border-t border-white/25 pt-6 md:grid-cols-3">
+            <div>
+              <p className="font-editorial text-4xl italic tabular-nums text-saffron">06:30–22:00</p>
+              <h3 className="mt-2 font-editorial text-xl italic text-band-ink">Kitchen dispatch</h3>
+              <p className="mt-1.5 text-sm text-band-muted">
+                First breakfast platters leave the kitchen at 06:30. Final evening drop-offs depart
+                by 22:00.
+              </p>
+            </div>
+            <div>
+              <p className="font-editorial text-4xl italic tabular-nums text-saffron">23:30</p>
+              <h3 className="mt-2 font-editorial text-xl italic text-band-ink">Staffed finish</h3>
+              <p className="mt-1.5 text-sm text-band-muted">
+                All staffed receptions, bowl food evenings and plated dinners must finish service by
+                23:30 so our team clears down cleanly.
+              </p>
+            </div>
+            <div>
+              <p className="font-editorial text-4xl italic text-saffron">No midnight runs</p>
+              <h3 className="mt-2 font-editorial text-xl italic text-band-ink">Same-day service</h3>
+              <p className="mt-1.5 text-sm text-band-muted">
+                We do not cover events running past midnight. Let us know your schedule when you
+                enquire so we can plan dispatch and staffing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <RunningStitchDivider className="wrap" />
+
+      {/* Venue checklist */}
+      <section aria-labelledby="venue-checklist-heading" className="wrap py-8">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="kicker">Before You Enquire</p>
+            <h2 id="venue-checklist-heading" className="mt-2 font-editorial text-3xl italic text-ink sm:text-4xl">
+              What to tell us about your venue
+            </h2>
+            <p className="mt-3 text-muted">
+              A few practical notes help us quote accurately first time and avoid surprises on the
+              day.
+            </p>
+            <div className="mt-7">
+              <SiteLink href="/contact/" className="button">
+                Request a quote
+              </SiteLink>
+            </div>
+          </div>
+
+          <ul className="space-y-4 lg:col-span-7">
+            {VENUE_CHECKLIST.map(item => (
+              <li
+                key={item.title}
+                className="flex items-start gap-4 border-b border-rule/80 pb-4"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center border border-ink font-editorial text-base italic text-primary"
+                >
+                  ✓
+                </span>
+                <div>
+                  <h3 className="font-editorial text-xl italic text-ink">{item.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function DeliveryZoneDetails() {
+  return (
+    <>
       <PostcodeChecker />
 
       {/* Zone ring map + four zones listed beside it */}
@@ -135,85 +225,6 @@ export default function DeliveryPage() {
           Outside these postcodes? Tell us the venue postcode in your enquiry and we will see what
           we can do.
         </p>
-      </section>
-
-      {/* Service windows timetable strip */}
-      <section aria-labelledby="service-windows-heading" className="surface-french-linen py-14">
-        <div className="wrap">
-          <p className="kicker text-band-muted">Timetable Strip</p>
-          <h2 id="service-windows-heading" className="mt-1 font-editorial text-3xl italic text-band-ink sm:text-4xl">
-            Service windows
-          </h2>
-          <div className="mt-8 grid gap-6 border-t border-white/25 pt-6 md:grid-cols-3">
-            <div>
-              <p className="font-editorial text-4xl italic tabular-nums text-saffron">06:30–22:00</p>
-              <h3 className="mt-2 font-editorial text-xl italic text-band-ink">Kitchen dispatch</h3>
-              <p className="mt-1.5 text-sm text-band-muted">
-                First breakfast platters leave Bermondsey at 06:30; final evening drop-offs depart
-                by 22:00.
-              </p>
-            </div>
-            <div>
-              <p className="font-editorial text-4xl italic tabular-nums text-saffron">23:30</p>
-              <h3 className="mt-2 font-editorial text-xl italic text-band-ink">Staffed finish</h3>
-              <p className="mt-1.5 text-sm text-band-muted">
-                All staffed receptions, bowl food evenings and plated dinners must finish service by
-                23:30 so our team clears down cleanly.
-              </p>
-            </div>
-            <div>
-              <p className="font-editorial text-4xl italic text-saffron">No midnight runs</p>
-              <h3 className="mt-2 font-editorial text-xl italic text-band-ink">Same-day service</h3>
-              <p className="mt-1.5 text-sm text-band-muted">
-                We do not cover events running past midnight. Let us know your schedule when you
-                enquire so we can plan dispatch and staffing.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <RunningStitchDivider className="wrap" />
-
-      {/* Venue checklist */}
-      <section aria-labelledby="venue-checklist-heading" className="wrap py-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="kicker">Before You Enquire</p>
-            <h2 id="venue-checklist-heading" className="mt-2 font-editorial text-3xl italic text-ink sm:text-4xl">
-              What to tell us about your venue
-            </h2>
-            <p className="mt-3 text-muted">
-              A few practical notes help us quote accurately first time and avoid surprises on the
-              day.
-            </p>
-            <div className="mt-7">
-              <SiteLink href="/contact/" className="button">
-                Request a quote
-              </SiteLink>
-            </div>
-          </div>
-
-          <ul className="space-y-4 lg:col-span-7">
-            {VENUE_CHECKLIST.map(item => (
-              <li
-                key={item.title}
-                className="flex items-start gap-4 border-b border-rule/80 pb-4"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center border border-ink font-editorial text-base italic text-primary"
-                >
-                  ✓
-                </span>
-                <div>
-                  <h3 className="font-editorial text-xl italic text-ink">{item.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{item.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
     </>
   );

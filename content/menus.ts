@@ -164,7 +164,7 @@ export const menus: readonly CateringMenu[] = [
     name: 'The Breakfast Meeting',
     format: 'Platters for early starts, delivered by 08:00',
     description:
-      'Baked and assembled from 05:00 in our Bermondsey arch so pastries arrive still crisp for early briefings, press previews and client pitches across Central and Inner London.',
+      'Baked and assembled from 05:00 so pastries arrive still crisp for early briefings, press previews and client pitches.',
     serviceStyles: ['drop-off'],
     pricePerHeadPence: 1400,
     minGuests: 10,

@@ -1,0 +1,397 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your catering business on the homepage.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "issueLine": {
+        "type": "string",
+        "title": "Menu issue line",
+        "maxLength": 80,
+        "description": "An optional seasonal line for the cover and masthead."
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The region where you cater and deliver."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Production kitchen location",
+        "description": "Enter the general location shown on the website. Use a postcode district and leave out your street address.",
+        "additionalProperties": false,
+        "properties": {
+          "neighbourhood": {
+            "type": "string",
+            "title": "Neighbourhood",
+            "maxLength": 100
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "GB"
+            }
+          }
+        }
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Office enquiry hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      }
+    }
+  },
+  "files": {
+    "content/business.ts": "88a9386520af0615aff58cd6a95165dc007125ae7748ae767165cf5089801d47",
+    "site.config.json": "caec55f5a23fa0772ca4496b97791a8f48b31ea3ce5dfe3f81655784de2c9605"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Feed the room, beautifully.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Six menus for receptions, board lunches and long tables. Compare them by guest count and dietary needs, then ask us for a written quote.\"",
+      "format": "tsValue"
+    },
+    "issueLine": {
+      "file": "content/business.ts",
+      "find": "\"Issue No. 26 · Winter menus\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@saffronandlinen.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"020 7946 0318\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"London and the Home Counties\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Neighbourhood: Bermondsey\\nCity: London\\nRegion: England\\nPostcode: SE1\\nCountry: GB\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Neighbourhood: (?<neighbourhood>[^\\n]+)\\nCity: (?<city>[^\\n]+)\\nRegion: (?<region>[^\\n]+)\\nPostcode: (?<postal>[^\\n]+)\\nCountry: (?<country>[A-Z]{2})",
+        "fields": {
+          "neighbourhood": "neighbourhood",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.neighbourhood"
+            ],
+            "prefix": "Neighbourhood: "
+          },
+          {
+            "fields": [
+              "address.addressLocality"
+            ],
+            "prefix": "City: "
+          },
+          {
+            "fields": [
+              "address.addressRegion"
+            ],
+            "prefix": "Region: "
+          },
+          {
+            "fields": [
+              "address.postalCode"
+            ],
+            "prefix": "Postcode: "
+          },
+          {
+            "fields": [
+              "address.addressCountry"
+            ],
+            "prefix": "Country: "
+          }
+        ],
+        "separator": "\n"
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 09:00–17:30\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "export const showDeliveryZones: boolean = true;",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "export const showDeliveryZones: boolean = false;"
+    },
+    {
+      "file": "content/business.ts",
+      "find": "export const showSampleSuppliers: boolean = true;",
+      "whenChanged": [
+        "name",
+        "address"
+      ],
+      "replace": "export const showSampleSuppliers: boolean = false;"
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Nadia Hale\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name",
+        "address"
+      ],
+      "replace": ""
+    }
+  ]
+}
